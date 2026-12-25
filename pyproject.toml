@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "telecom-churn"
+version = "1.0.0"
+description = "Telecom churn risk scoring with segments, SHAP reasons, retention economics and fairness checks"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Nnaemeka Atueyi" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "scikit-learn>=1.6,<1.7",
+    "xgboost>=3.0",
+    "joblib>=1.4",
+    "kagglehub>=0.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+app = ["streamlit>=1.40", "altair>=5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

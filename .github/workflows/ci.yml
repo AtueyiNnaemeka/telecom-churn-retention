@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt -e ".[dev]"
+      - name: Lint code and notebook
+        run: ruff check .
+      - name: Unit tests (synthetic data, no download)
+        run: pytest -q
+
+  reproduce:
+    # Retrains on the real data and fails if the notebook's test PR-AUC (0.461) is not reproduced.
+    needs: lint-and-test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt -e .
+      - name: Train on the Cell2Cell data and check the result
+        run: python -m churn.train --data-dir data --out artifacts --expect-pr-auc 0.461 --tolerance 0.015
+      - name: Score the unlabelled holdout file
+        run: python -m churn.predict --input data/cell2cellholdout.csv --output artifacts/holdout_contact_list.csv
+      - name: Keep the metrics
+        uses: actions/upload-artifact@v4
+        with:
+          name: metrics
+          path: artifacts/metrics.json

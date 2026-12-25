@@ -1,0 +1,9 @@
+# The demo app: the analysis stack plus Streamlit
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib>=1.4
+kagglehub>=0.3
+streamlit>=1.40,<1.50
+altair>=5

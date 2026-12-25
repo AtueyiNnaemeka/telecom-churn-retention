@@ -1,0 +1,4 @@
+top_share,customers,churners_reached,churn_rate_in_group,lift_vs_random,share_of_churners_captured
+10%,1021,574,0.562,1.951,0.195
+20%,2042,1003,0.491,1.705,0.341
+30%,3063,1374,0.449,1.557,0.467

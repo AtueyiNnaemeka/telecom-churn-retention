@@ -1,0 +1,26 @@
+# Data (Kaggle files are downloaded, never committed)
+data/*.csv
+*.zip
+
+# Generated outputs
+outputs/
+*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Trained models and scored lists
+artifacts/
+build/
+contact_list.csv

@@ -1,0 +1,43 @@
+name: Deploy demo to Hugging Face
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "app/**", "space/**", "requirements-app.txt", "pyproject.toml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Runs only once the HF_SPACE variable is set (for example "your-hf-username/churn-risk-explorer")
+    if: vars.HF_SPACE != ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Assemble the Space
+        run: |
+          mkdir build
+          cp -r src app pyproject.toml requirements-app.txt build/
+          cp space/Dockerfile build/Dockerfile
+          cp space/README.md build/README.md
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install -q huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          api = HfApi(token=os.environ["HF_TOKEN"])
+          repo = os.environ["HF_SPACE"]
+          api.create_repo(repo, repo_type="space", space_sdk="docker", exist_ok=True)
+          api.upload_folder(repo_id=repo, repo_type="space", folder_path="build",
+                            commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub")
+          print(f"Deployed to https://huggingface.co/spaces/{repo}")
+          PY
