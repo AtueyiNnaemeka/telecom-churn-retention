@@ -1,9 +1,14 @@
 """Churn risk explorer: score a customer, see why, and decide whether a retention offer pays.
 
 Run locally:  streamlit run app/streamlit_app.py
+Hosted on Streamlit Community Cloud, which installs app/requirements.txt.
 """
 
+import sys
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))   # lets the app import the churn package without installing it
 
 import altair as alt
 import joblib
@@ -15,7 +20,6 @@ from churn.config import ASSUMPTIONS
 from churn.economics import prior_correct, value_if_saved
 from churn.score import score, shap_contributions
 
-ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = ROOT / "artifacts" / "churn_model.joblib"
 REPO_URL = "https://github.com/AtueyiNnaemeka/telecom-churn-retention"
 

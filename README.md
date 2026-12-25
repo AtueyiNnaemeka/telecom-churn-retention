@@ -16,7 +16,7 @@ The goal was not the highest possible score. It was a model a retention team cou
 
 ## Try it
 
-**Live demo:** *(link added once the Hugging Face Space is live)*. Pick a customer, change their usage or handset age, and see:
+**Live demo:** *(link added once the Streamlit app is live)*. Pick a customer, change their usage or handset age, and see:
 
 - their churn risk and how it compares with other customers
 - the top reasons behind the score (SHAP)
@@ -137,7 +137,7 @@ bundle = joblib.load("artifacts/churn_model.joblib")
 score(bundle, customers_df, true_churn_rate=0.04).head()
 ```
 
-**How it's checked.** On every push, GitHub Actions lints the code, runs the unit tests, then retrains on the real data and **fails if the notebook's test PR-AUC (0.461) is not reproduced** to within 0.015. The demo is redeployed to Hugging Face automatically when the app or package changes.
+**How it's checked.** On every push, GitHub Actions lints the code, runs the unit tests, then retrains on the real data and **fails if the notebook's test PR-AUC (0.461) is not reproduced** to within 0.015. Streamlit Community Cloud redeploys the demo automatically on every push.
 
 ## Repository layout
 
@@ -150,14 +150,13 @@ score(bundle, customers_df, true_churn_rate=0.04).head()
 │   ├── economics.py                 profit cut-offs, prior correction, PSI
 │   ├── train.py / predict.py        command-line tools
 ├── tests/                           unit tests on synthetic data
-├── app/streamlit_app.py             the interactive demo
-├── space/                           Hugging Face Space (Docker)
+├── app/                             the interactive demo (Streamlit)
 ├── reports/figures/                 all 18 figures
 ├── reports/tables/                  key results as CSV
 ├── docs/model_card.md               intended use, limits, fairness
 ├── docs/deployment_design.md        how this would run in production
 ├── data/README.md                   where the data comes from
-└── .github/workflows/               CI, reproducibility check, demo deploy
+└── .github/workflows/ci.yml         lint, tests and reproducibility check
 ```
 
 ## Limits and what I'd do next
@@ -170,7 +169,7 @@ score(bundle, customers_df, true_churn_rate=0.04).head()
 
 ## Tech stack
 
-Python, pandas, scikit-learn, XGBoost, imbalanced-learn, statsmodels, matplotlib, seaborn, Streamlit, Altair, pytest, GitHub Actions, Docker, Hugging Face Spaces. Methods: gradient boosting, random forest, logistic regression, KNN, K-Means, PCA, Isolation Forest, TreeSHAP, bootstrap intervals, Population Stability Index.
+Python, pandas, scikit-learn, XGBoost, imbalanced-learn, statsmodels, matplotlib, seaborn, Streamlit, Altair, pytest, GitHub Actions, Streamlit Community Cloud. Methods: gradient boosting, random forest, logistic regression, KNN, K-Means, PCA, Isolation Forest, TreeSHAP, bootstrap intervals, Population Stability Index.
 
 ## About
 

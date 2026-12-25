@@ -1,4 +1,4 @@
-# The demo app: the analysis stack plus Streamlit
+# Streamlit Community Cloud installs this file for the demo app
 numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.6.1
