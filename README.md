@@ -1,6 +1,7 @@
 # Telecom churn: who will leave, and is it worth calling them?
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AtueyiNnaemeka/telecom-churn-retention/blob/main/notebooks/churn_analysis.ipynb)
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://churn-risk-explorer.streamlit.app)
 [![CI](https://github.com/AtueyiNnaemeka/telecom-churn-retention/actions/workflows/ci.yml/badge.svg)](https://github.com/AtueyiNnaemeka/telecom-churn-retention/actions/workflows/ci.yml)
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue)
 ![XGBoost](https://img.shields.io/badge/model-XGBoost-orange)
@@ -16,7 +17,7 @@ The goal was not the highest possible score. It was a model a retention team cou
 
 ## Try it
 
-**Live demo:** *(link added once the Streamlit app is live)*. Pick a customer, change their usage or handset age, and see:
+**Live demo: [churn-risk-explorer.streamlit.app](https://churn-risk-explorer.streamlit.app)** Pick a customer, change their usage or handset age, and see:
 
 - their churn risk and how it compares with other customers
 - the top reasons behind the score (SHAP)
